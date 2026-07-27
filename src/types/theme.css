@@ -1,0 +1,23 @@
+:root {
+    /* Primary */
+    --primary: #0f3d3e;
+    --primary-foreground: #ffffff;
+
+    /* Accent */
+    --accent: #c8a96a;
+    --accent-foreground: #ffffff;
+
+    /* Background */
+    --background: #faf9f7;
+    --foreground: #1f2937;
+
+    /* Surface */
+    --card: #ffffff;
+    --muted: #6b7280;
+
+    /* Border */
+    --border: #e5e7eb;
+
+    /* Radius */
+    --radius: 1rem;
+}
