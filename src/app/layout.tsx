@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display, Geist } from "next/font/google";
-import "./globals.css";
-import { cn } from "@/lib/utils";
-import Navbar from "@/components/layout/Navbar";
+import { Inter, Playfair_Display } from "next/font/google";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
+import "./globals.css";
+
+import Navbar from "@/components/layout/Navbar";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -17,8 +16,11 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "EL Siesta Hotel & Resort",
-  description: "Experience comfort, relaxation, and memorable stays.",
+  title: {
+    default: "EL Siesta Hotel & Resort",
+    template: "%s | EL Siesta Hotel & Resort",
+  },
+  description: "Experience comfort, relaxation, and unforgettable stays.",
 };
 
 export default function RootLayout({
@@ -27,9 +29,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={cn("font-sans", geist.variable)}>
+    <html lang="en">
       <body className={`${inter.variable} ${playfair.variable} antialiased`}>
         <Navbar />
+
         {children}
       </body>
     </html>

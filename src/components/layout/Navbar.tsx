@@ -35,7 +35,7 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "text-sm font-medium transition-colors duration-300",
+                  "text-sm font-medium transition-colors",
                   scrolled
                     ? "text-gray-700 hover:text-amber-600"
                     : "text-white hover:text-amber-300",
@@ -49,36 +49,40 @@ export default function Navbar() {
           </nav>
 
           <div className="hidden lg:block">
-            <Button render={<Link href="/contact" />}>Book Now</Button>
+            <Link href="/contact">
+              <Button size="lg">Book Now</Button>
+            </Link>
           </div>
 
-          <Sheet>
-            <SheetTrigger
-              render={
-                <Button variant="ghost" size="icon">
-                  <Menu className="size-5" />
-                </Button>
-              }
-            />
+          <div className="lg:hidden">
+            <Sheet>
+              <SheetTrigger
+                render={
+                  <Button variant="ghost" size="icon-lg">
+                    <Menu className="size-5" />
+                  </Button>
+                }
+              />
 
-            <SheetContent side="right">
-              <div className="mt-12 flex flex-col gap-6">
-                {NAVIGATION.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className="text-lg font-medium"
-                  >
-                    {item.label}
+              <SheetContent side="right">
+                <div className="mt-16 flex flex-col gap-5 px-6">
+                  {NAVIGATION.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="text-lg font-medium"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+
+                  <Link href="/contact" className="mt-6">
+                    <Button className="w-full">Book Now</Button>
                   </Link>
-                ))}
-
-                <Button className="mt-6" render={<Link href="/contact" />}>
-                  Book Now
-                </Button>
-              </div>
-            </SheetContent>
-          </Sheet>
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </Container>
     </header>
